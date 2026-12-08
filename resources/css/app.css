@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', Times, serif;
+
+    /* Brand RUBI — diambil dari mockup */
+    --color-rubi-50: #fdf2f2;
+    --color-rubi-100: #f8d5d2;
+    --color-rubi-200: #f0b9b4;
+    --color-rubi-300: #e1625e;
+    --color-rubi-400: #d9352f;
+    --color-rubi-500: #dc2626;
+    --color-rubi-600: #b91c1c;
+    --color-rubi-700: #991b1b;
+    --color-rubi-800: #7f1d1d;
+
+    --color-kunyit-300: #f0d68a;
+    --color-kunyit-400: #e8b923;
+    --color-kunyit-500: #d4a017;
+    --color-kunyit-600: #b8860b;
+
+    --color-krem-50: #fdfaf8;
+    --color-krem-100: #f7efeb;
+    --color-krem-200: #f4ece8;
+    --color-krem-300: #e8dcd6;
+
+    --color-ink-300: #d8cfcc;
+    --color-ink-500: #b0a8a6;
+    --color-ink-600: #8a8280;
+    --color-ink-700: #6b6462;
+    --color-ink-800: #4a4543;
+    --color-ink-900: #3a3838;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-krem-100);
+        color: var(--color-ink-900);
+        -webkit-font-smoothing: antialiased;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition cursor-pointer;
+    }
+    .btn-primary {
+        @apply bg-rubi-600 text-white hover:bg-rubi-700 active:bg-rubi-800 shadow-sm shadow-rubi-600/25;
+    }
+    .btn-secondary {
+        @apply bg-white text-ink-800 border border-krem-300 hover:bg-krem-50;
+    }
+    .btn-danger {
+        @apply bg-white text-rubi-700 border border-rubi-200 hover:bg-rubi-50;
+    }
+    .btn-success {
+        @apply bg-emerald-600 text-white hover:bg-emerald-700;
+    }
+    .btn-sm {
+        @apply px-3 py-1.5 text-xs rounded-lg;
+    }
+    .btn:disabled {
+        @apply opacity-50 cursor-not-allowed;
+    }
+
+    .card {
+        @apply bg-white rounded-2xl border border-krem-200 shadow-sm;
+    }
+    .card-pad {
+        @apply bg-white rounded-2xl border border-krem-200 shadow-sm p-5;
+    }
+
+    .label {
+        @apply block text-sm font-medium text-ink-800 mb-1.5;
+    }
+    .input {
+        @apply w-full rounded-xl border border-krem-300 bg-white px-4 py-3 text-sm text-ink-900
+               placeholder:text-ink-500 outline-none transition
+               focus:border-rubi-400 focus:ring-4 focus:ring-rubi-100;
+    }
+    .input-error {
+        @apply border-rubi-400;
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap;
+    }
+    .badge-green {
+        @apply bg-emerald-50 text-emerald-700;
+    }
+    .badge-red {
+        @apply bg-rubi-50 text-rubi-700;
+    }
+    .badge-yellow {
+        @apply bg-amber-50 text-amber-700;
+    }
+    .badge-grey {
+        @apply bg-krem-200 text-ink-700;
+    }
+
+    .table {
+        @apply w-full text-sm;
+    }
+    .table th {
+        @apply text-left font-semibold text-ink-700 px-4 py-3 bg-krem-50 border-b border-krem-200 whitespace-nowrap;
+    }
+    .table td {
+        @apply px-4 py-3 border-b border-krem-100 text-ink-900;
+    }
+    .table tbody tr:hover {
+        @apply bg-krem-50;
+    }
+
+    .nav-link {
+        @apply flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-700
+               hover:bg-rubi-50 hover:text-rubi-700 transition;
+    }
+    .nav-link-active {
+        @apply bg-rubi-50 text-rubi-700 font-semibold;
+    }
+}
